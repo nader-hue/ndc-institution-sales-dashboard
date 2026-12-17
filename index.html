@@ -7,7 +7,59 @@
 .muted{color:#8fa8c5;font-size:12px;line-height:1.6}.tablewrap{overflow:auto;max-height:390px}.tablewrap table{width:100%;border-collapse:collapse;font-size:12px}.tablewrap th,.tablewrap td{padding:10px 9px;border-bottom:1px solid #203a56;text-align:left;white-space:nowrap}.tablewrap th{color:#8fa8c5;font-weight:600;position:sticky;top:0;background:#10243d}.tablewrap td.num,.tablewrap th.num{text-align:right;font-variant-numeric:tabular-nums}.reportactions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.reportactions button{cursor:pointer}.status-good{color:#39d9a0}.status-warn{color:#ffbd5c}.status-bad{color:#ff8292}.metricline{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #203a56;font-size:12px}.metricline b{color:#eaf4ff}.barrow .barlabel{max-width:180px}.filter#quicksearch{color:#eaf4ff;background:#10243d;border:1px solid #294563;border-radius:9px;padding:10px}.nav a{font-size:12px}
 @media print{aside,.filters,.actions,.reportactions,button{display:none!important}.main{margin:0!important}.card{break-inside:avoid;background:white!important;color:#111!important;border:1px solid #ddd!important}.muted,.tablewrap th{color:#444!important}.tablewrap th{background:#eee!important}}
 </style>
-</head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div><strong>NDC</strong><small>INSTITUTION SALES 360</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview"><span class="ico">◈</span>Overview</a><a href="#customers"><span class="ico">♙</span>Customer Intelligence</a><a href="#products"><span class="ico">▣</span>Product Performance</a><a href="#salespeople"><span class="ico">♧</span>Salesperson Analysis</a><a href="#insights"><span class="ico">✧</span>AI & Business Insights</a><a href="#monthlycontrol"><span class="ico">◷</span>Monthly Control Center</a><a href="#customerhealth"><span class="ico">♧</span>Customer Health</a><a href="#productmix"><span class="ico">▦</span>Product & Sales Analysis</a><a href="#dataquality"><span class="ico">✓</span>Data Quality & Reports</a><a href="#transactions"><span class="ico">▤</span>Transactions</a></nav><div class="navlabel">DATA SCOPE</div><div class="sidefoot"><b>Total Institution Business</b><p>Oman + Export · 2026 source data<br>Use filters for Oman, Export or Nader Institution.</p></div></aside><main class="main" id="overview"><header class="top"><div><div class="eyebrow">NATIONAL DETERGENT COMPANY SAOG</div><h1>Institution Sales Intelligence 360</h1><div class="sub">Total Institution Business · Oman & Export · 2026</div></div><div class="actions"><span class="status">● DATA LOADED</span><span class="pill">Jan – Dec 15, 2026</span><button class="pill" onclick="downloadCSV()">↓ Export filtered data</button></div></header>
+<style>\n
+/* Responsive width fix: keep the dashboard inside the viewport */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.app {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 248px) minmax(0, 1fr);
+}
+.main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.main > *,
+.grid,
+.grid > *,
+.card,
+.top,
+.filters,
+.sectionhead {
+  min-width: 0;
+  max-width: 100%;
+}
+.tablewrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.tablewrap table {
+  width: max-content;
+  min-width: 100%;
+}
+.chart, .chart svg {
+  max-width: 100%;
+}
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 205px minmax(0, 1fr); }
+  .main { padding-left: 18px; padding-right: 18px; }
+  .row2, .row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .app { display: block; }
+  .main { padding-left: 12px; padding-right: 12px; }
+  .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
+}
+\n</style>\n</head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div><strong>NDC</strong><small>INSTITUTION SALES 360</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview"><span class="ico">◈</span>Overview</a><a href="#customers"><span class="ico">♙</span>Customer Intelligence</a><a href="#products"><span class="ico">▣</span>Product Performance</a><a href="#salespeople"><span class="ico">♧</span>Salesperson Analysis</a><a href="#insights"><span class="ico">✧</span>AI & Business Insights</a><a href="#monthlycontrol"><span class="ico">◷</span>Monthly Control Center</a><a href="#customerhealth"><span class="ico">♧</span>Customer Health</a><a href="#productmix"><span class="ico">▦</span>Product & Sales Analysis</a><a href="#dataquality"><span class="ico">✓</span>Data Quality & Reports</a><a href="#transactions"><span class="ico">▤</span>Transactions</a></nav><div class="navlabel">DATA SCOPE</div><div class="sidefoot"><b>Total Institution Business</b><p>Oman + Export · 2026 source data<br>Use filters for Oman, Export or Nader Institution.</p></div></aside><main class="main" id="overview"><header class="top"><div><div class="eyebrow">NATIONAL DETERGENT COMPANY SAOG</div><h1>Institution Sales Intelligence 360</h1><div class="sub">Total Institution Business · Oman & Export · 2026</div></div><div class="actions"><span class="status">● DATA LOADED</span><span class="pill">Jan – Dec 15, 2026</span><button class="pill" onclick="downloadCSV()">↓ Export filtered data</button></div></header>
 <section class="card" style="margin-bottom:14px"><div class="sectionhead"><h2>Excel Data Update</h2><span id="importstatus">Ready · Current dashboard data loaded</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="pill" style="cursor:pointer">↑ Import Sales Excel <input id="salesUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><label class="pill" style="cursor:pointer">↑ Import Collection Excel <input id="collectionUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><span class="hint">Imports apply in this browser session. Shared online updates require database connection.</span></div></section>
 <div class="filters"><label>FILTERS</label><select class="filter" id="businessScope"><option value="all">Total Institution Business</option><option value="oman">Oman</option><option value="export">Export</option><option value="nader">Nader Institution</option></select><select class="filter" id="month"><option value="all">All months</option></select><select class="filter" id="customer"><option value="all">All customers</option></select><select class="filter" id="product"><option value="all">All products</option></select><select class="filter" id="salesperson"><option value="all">All salespersons</option></select><button class="pill" onclick="resetFilters()">Reset</button></div>
 <section class="grid kpis"><div class="card"><div class="kpihead">Recorded Sales Value <span class="kpiicon">↗</span></div><div class="value" id="sales">—</div><div class="hint">OMR · source AmountOMR</div></div><div class="card"><div class="kpihead">Transaction Lines <span class="kpiicon">▤</span></div><div class="value" id="lines">—</div><div class="hint">Source rows in current business scope</div></div><div class="card"><div class="kpihead">Active Customers <span class="kpiicon">♙</span></div><div class="value" id="customers">—</div><div class="hint">Unique customer codes in selection</div></div><div class="card"><div class="kpihead">Products Sold <span class="kpiicon">▣</span></div><div class="value" id="products">—</div><div class="hint">Unique item codes in selection</div></div></section>
