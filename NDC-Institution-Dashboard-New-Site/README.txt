@@ -1,20 +1,15 @@
-NDC Institution Sales Intelligence 360 - Public Read-Only Deployment
+NDC Institution Sales Intelligence 360 — Advanced Oman Edition
 
-This folder is the ready-to-deploy static website.
+This is the upgraded Institution dashboard for Oman only. Export-market transactions are excluded.
 
-Deploy:
-1. Open Netlify > your NEW NDC Institution dashboard site.
-2. Choose Deploys (or Add new project > Deploy manually).
-3. Drag and drop THIS FOLDER's CONTENTS (index.html, app.js, config.js, style.css, _redirects, netlify.toml) into the deploy area.
-4. Wait for Netlify to publish, then open the site URL.
+Data refresh: source workbook dated 16-Dec-2026; valid Oman invoice rows embedded: 1624.
+Latest invoice date: 2026-12-15.
 
-The Supabase project URL and publishable key are already configured in config.js.
-No service-role key or password is included.
+Features: Overview, Customer Intelligence, Product Performance, Salesperson Analysis, AI & Business Insights (rule-based), Monthly Control Center, Customer Health, Product & Sales Analysis, Data Quality & Reports, Transactions Explorer, filtered CSV exports and print/PDF.
 
-Access:
-- No login required.
-- Public read-only access to the Institution dashboard reporting views.
-- Database RLS limits the anonymous role to SELECT access and the reporting columns required by the dashboard.
-- Do not use this public version for confidential or customer-restricted information.
+Deployment on Render Static Site:
+- Build Command: leave blank
+- Publish Directory: .
+- Upload/extract this ZIP so index.html is at the publish root.
 
-This is separate from the existing Sales Management app. Do not deploy over the old Sales Management site.
+Important: This is a static snapshot with embedded data. It does not connect to Supabase and will not auto-refresh. Existing Supabase tables and current website are not modified by this package.
