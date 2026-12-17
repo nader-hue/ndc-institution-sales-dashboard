@@ -1,20 +1,12 @@
-NDC Institution Sales Intelligence 360 - Public Read-Only Deployment
+NDC Institution Sales Intelligence 360 - Enhanced static build
 
-This folder is the ready-to-deploy static website.
+This package contains the enhanced standalone dashboard as index.html.
 
-Deploy:
-1. Open Netlify > your NEW NDC Institution dashboard site.
-2. Choose Deploys (or Add new project > Deploy manually).
-3. Drag and drop THIS FOLDER's CONTENTS (index.html, app.js, config.js, style.css, _redirects, netlify.toml) into the deploy area.
-4. Wait for Netlify to publish, then open the site URL.
+IMPORTANT:
+- This build is a standalone snapshot using embedded data. It does NOT connect to Supabase.
+- It is separate from the current Render deployment and does not modify the Supabase database.
+- Deploy as a separate Render Static Site first, or replace the existing site's index.html only after reviewing the preview.
 
-The Supabase project URL and publishable key are already configured in config.js.
-No service-role key or password is included.
-
-Access:
-- No login required.
-- Public read-only access to the Institution dashboard reporting views.
-- Database RLS limits the anonymous role to SELECT access and the reporting columns required by the dashboard.
-- Do not use this public version for confidential or customer-restricted information.
-
-This is separate from the existing Sales Management app. Do not deploy over the old Sales Management site.
+Render Static Site settings:
+- Build Command: (leave blank)
+- Publish Directory: .
