@@ -146,7 +146,7 @@ function downloadSummaryCSV(){const rows=Array.from({length:12},(_,i)=>{const m=
 
 function initPageNavigation(){
  const links=[...document.querySelectorAll('.nav a[data-page]')];
- const nodes=[...document.querySelectorAll('[data-page]')];
+ const nodes=[...document.querySelectorAll('.main [data-page]')];
  const mixed=[...document.querySelectorAll('[data-mixed-grid]')];
  function showPage(page){
    links.forEach(a=>a.classList.toggle('active',a.dataset.page===page));
