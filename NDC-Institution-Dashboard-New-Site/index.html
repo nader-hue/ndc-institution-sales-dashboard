@@ -303,8 +303,7 @@ function initPageNavigation(){
  // Reset all previous page tags so every content card belongs to one page only.
  main.querySelectorAll('[data-page]').forEach(el=>delete el.dataset.page);
  const set=(el,page)=>{if(el)el.dataset.page=page};
- // Cards inside mixed grids must never remain visible on every page by default.
- main.querySelectorAll('.grid[data-mixed-grid] > .card').forEach(el=>set(el,'overview'));
+ // Mixed-grid cards are assigned explicitly below; page-section children inherit their section visibility.
  main.querySelectorAll('.grid.kpis').forEach(el=>set(el,'overview'));
  const importStatus=main.querySelector('#importstatus');set(importStatus?.closest('section'),'overview');
  set(main.querySelector('#collection'),'overview');
@@ -316,6 +315,7 @@ function initPageNavigation(){
  // Each analytical card is assigned to its own navigation destination.
  set(main.querySelector('#topcustomers')?.closest('.card'),'customers');
  set(main.querySelector('#topproducts')?.closest('.card'),'products');
+ set(main.querySelector('#productTopCard'),'products');
  set(main.querySelector('#salespeopleCompare')||main.querySelector('#salespeoplechart')?.closest('.card'),'salespeople');
  set(main.querySelector('#insightlist')?.closest('.card'),'insights');
  function showPage(page){
