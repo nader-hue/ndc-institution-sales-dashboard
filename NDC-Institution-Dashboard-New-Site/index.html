@@ -346,8 +346,9 @@ function initPageNavigation(){
  const set=(selector,page)=>{const el=main.querySelector(selector);if(el)el.dataset.page=page};
  // Overview: executive KPIs and high-level trend only.
  main.querySelectorAll('.grid.kpis').forEach(el=>el.dataset.page='overview');
- set('#trend','overview');set('#segments','overview');
- set('.footnote','overview');
+ const trendCard=main.querySelector('#trend')?.closest('.card');if(trendCard)trendCard.dataset.page='overview';
+ const segmentCard=main.querySelector('#segments')?.closest('.card');if(segmentCard)segmentCard.dataset.page='overview';
+ set('.footnote','dataquality');
  // Customer, product, sales team and insight cards are each routed explicitly.
  set('#customerTopCard','customers');
  set('#productTopCard','products');
