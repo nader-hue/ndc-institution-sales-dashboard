@@ -341,29 +341,30 @@ function initPageNavigation(){
  const main=document.querySelector('.main');
  const links=[...document.querySelectorAll('.nav a[data-page]')];
  if(!main||!links.length)return;
- // Reset all previous page tags so every content card belongs to one page only.
+ // Clear legacy tags before assigning every content block to exactly one destination.
  main.querySelectorAll('[data-page]').forEach(el=>delete el.dataset.page);
- const set=(el,page)=>{if(el)el.dataset.page=page};
- // Mixed-grid cards are assigned explicitly below; page-section children inherit their section visibility.
- main.querySelectorAll('.grid.kpis').forEach(el=>set(el,'overview'));
- const importStatus=main.querySelector('#importstatus');set(importStatus?.closest('section'),'dataquality');
- set(main.querySelector('#collection'),'monthlycontrol');
- // Performance Snapshot stays within Monthly Control, its parent section.
- // Dedicated full-width pages.
- ['monthlycontrol','customerhealth','productmix','dataquality','managementreview','transactions'].forEach(id=>set(main.querySelector('#'+id),id));
- // Overview cards.
- ['trend','segments'].forEach(id=>set(main.querySelector('#'+id)?.closest('.card'),'overview'));
- set(main.querySelector('.footnote'),'overview');
- // Each analytical card is assigned to its own navigation destination.
- set(main.querySelector('#topcustomers')?.closest('.card'),'customers');
- set(main.querySelector('#topproducts')?.closest('.card'),'products');
- set(main.querySelector('#productTopCard'),'products');
- set(main.querySelector('#salespeopleCompare')||main.querySelector('#salespeoplechart')?.closest('.card'),'salespeople');
- set(main.querySelector('#insightlist')?.closest('.card'),'insights');
+ const set=(selector,page)=>{const el=main.querySelector(selector);if(el)el.dataset.page=page};
+ // Overview: executive KPIs and high-level trend only.
+ main.querySelectorAll('.grid.kpis').forEach(el=>el.dataset.page='overview');
+ set('#trend','overview');set('#segments','overview');
+ set('.footnote','overview');
+ // Customer, product, sales team and insight cards are each routed explicitly.
+ set('#customerTopCard','customers');
+ set('#productTopCard','products');
+ set('#salespeopleCompare','salespeople');
+ set('#insights','insights');
+ // Operational pages own their full sections.
+ ['monthlycontrol','customerhealth','productmix','dataquality','managementreview','transactions'].forEach(id=>set('#'+id,id));
+ // Data import belongs with data quality; collection belongs with monthly control.
+ const importSection=main.querySelector('#importstatus')?.closest('section');
+ if(importSection)importSection.dataset.page='dataquality';
+ set('#collection','monthlycontrol');
  function showPage(page){
    links.forEach(a=>a.classList.toggle('active',a.dataset.page===page));
    main.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('page-hidden',el.dataset.page!==page));
-   main.querySelectorAll('.grid[data-mixed-grid]').forEach(grid=>{
+   // Only the two mixed overview grids need child-based visibility.
+   // Dedicated page sections already carry their own page and must remain hidden when inactive.
+   main.querySelectorAll('.grid[data-mixed-grid]:not([data-page])').forEach(grid=>{
      const visible=[...grid.children].some(child=>!child.classList.contains('page-hidden'));
      grid.classList.toggle('page-hidden',!visible);
    });
