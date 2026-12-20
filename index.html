@@ -97,7 +97,7 @@ html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text
  <div class="year-compare-grid customer-year-grid"><div class="year-panel"><div class="year-panel-head"><b>Top 10 Customers · 2025</b><span>X COM historical ranking</span></div><table><thead><tr><th>#</th><th>Customer</th></tr></thead><tbody id="hist-customer-2025"></tbody></table><p class="muted">2025 source provides ranking only; individual customer sales values are unavailable.</p></div><div class="year-panel"><div class="year-panel-head"><b>Top 10 Customers · 2026</b><span>Dashboard actuals · RO</span></div><table><thead><tr><th>#</th><th>Customer</th><th class="num">Sales · RO</th></tr></thead><tbody id="hist-customer-2026"></tbody></table></div></div>
 </div></section>
 <section class="grid row3" data-mixed-grid><div class="card" id="productTopCard"><div class="sectionhead"><h2>Top 10 Products</h2><span>By recorded sales</span></div><div id="topproducts" class="bars"></div></div>
-<div class="card" data-page="products"><div class="sectionhead"><div><h2>Product Performance · Separate Year Views</h2><span>Top 10 products ranked independently for each year</span></div></div>
+<div class="card" id="productYearCompare"><div class="sectionhead"><div><h2>Product Performance · Separate Year Views</h2><span>Top 10 products ranked independently for each year</span></div></div>
  <div class="year-compare-grid"><div class="year-panel"><div class="year-panel-head"><b>2025 · X COM</b><span>Historical sales · RO</span></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Product</th><th class="num">Sales · RO</th></tr></thead><tbody id="hist-product-2025"></tbody></table></div></div><div class="year-panel"><div class="year-panel-head"><b>2026 · Dashboard</b><span>Current recorded sales · RO</span></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Product</th><th class="num">Sales · RO</th></tr></thead><tbody id="hist-product-2026"></tbody></table></div></div></div>
 </div><div class="card" data-page="salespeople"><div class="sectionhead"><h2>Salesperson Contribution · 2025 vs 2026</h2><span>Separate annual views</span></div><div class="year-compare-grid"><div class="year-panel"><div class="year-panel-head"><b>Salesperson Analysis · 2025</b><span>X COM · Historical coverage</span></div><p class="muted">The 2025 X COM source has no salesperson-level sales or ranking. No historical figures are estimated.</p></div><div class="year-panel"><div class="year-panel-head"><b>Salesperson Contribution · 2026</b><span>Dashboard · Actual Sales</span></div><div id="salespeoplechart" class="bars"></div></div></div></div><div class="card" data-page="insights"><div class="sectionhead"><h2>Commercial Insights · 2025 vs 2026</h2><span>Independent annual views</span></div><div class="year-compare-grid"><div class="year-panel"><div class="year-panel-head"><b>2025 · X COM</b><span>Historical Commercial Highlights</span></div><div class="grid kpis"><div class="card"><div class="kpihead">Tenders</div><div class="value">14</div><div class="hint">Total value RO 145,364</div></div><div class="card"><div class="kpihead">Export Sales</div><div class="value">RO 2,794</div><div class="hint">1 export customer</div></div><div class="card"><div class="kpihead">WIG Value</div><div class="value">RO 1,557</div><div class="hint">AYAM Re-launch</div></div></div><p class="muted">X COM historical reference. 2025 salesperson-level results are not available.</p></div><div class="year-panel"><div class="year-panel-head"><b>2026 · Dashboard</b><span>Actual transaction insights</span></div><div id="insightlist"></div><p class="muted">Tender actuals are not included in the current sales transaction dataset.</p></div></div></div></section>
 <section class="grid row2" id="monthlycontrol" data-page="monthlycontrol"><div class="card"><div class="sectionhead"><h2>Monthly Control Center</h2><span>OMR · actual recorded values</span></div><div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Sales</th><th class="num">Change vs prev.</th><th class="num">Lines</th><th class="num">Customers</th></tr></thead><tbody id="monthlybody"></tbody></table></div></div><div class="card"><div class="sectionhead"><h2>Performance Snapshot</h2><span>Current filter selection</span></div><div id="snapshot" class="insightlist"></div></div><div class="card" data-page="monthlycontrol"><div class="sectionhead"><div><h2>Monthly Sales · 2025 vs 2026</h2><span>Jan–Nov · independent annual panels</span></div><span class="pill">RO</span></div><div class="year-compare-grid"><div class="year-panel"><div class="year-panel-head"><b>Monthly Sales · 2025</b><span>X COM · Historical · RO</span></div><div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Sales · RO</th></tr></thead><tbody id="hist-month-2025"></tbody><tfoot><tr><th>Jan–Nov total</th><th class="num">342,980</th></tr></tfoot></table></div></div><div class="year-panel"><div class="year-panel-head"><b>Monthly Sales · 2026</b><span>Dashboard · Actuals · RO</span></div><div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Sales · RO</th><th class="num">Variance</th></tr></thead><tbody id="hist-month-2026"></tbody><tfoot><tr><th>Jan–Nov total</th><th class="num" id="hist-month-total">—</th><th class="num" id="hist-month-growth">—</th></tr></tfoot></table></div></div></div><p class="muted" style="margin:10px 0 0">2026 figures follow the active dashboard scope and filters. 2025 monthly values are company-wide X COM historical values.</p></div></section>
@@ -186,23 +186,39 @@ function initPageNavigation(){
  const main=document.querySelector('.main');
  const links=[...document.querySelectorAll('.nav a[data-page]')];
  if(!main||!links.length)return;
- // Clear earlier experimental assignments, then assign each real content block once.
+ // Remove inherited/old page tags, then assign each content block to one page.
  main.querySelectorAll('[data-page]').forEach(el=>delete el.dataset.page);
  const set=(el,page)=>{if(el)el.dataset.page=page};
- main.querySelectorAll('.grid.kpis').forEach(el=>set(el,'overview'));
- const importStatus=main.querySelector('#importstatus');set(importStatus?.closest('section'),'overview');
- ['collection','monthlycontrol','customerhealth','productmix','dataquality','managementreview','transactions'].forEach(id=>set(main.querySelector('#'+id),id));
- ['trend','segments'].forEach(id=>set(main.querySelector('#'+id)?.closest('.card'),'overview'));
- set(main.querySelector('#topcustomers')?.closest('.card'),'customers');
- set(main.querySelector('#topproducts')?.closest('.card'),'products');
+ // Overview is limited to core KPIs and high-level sales trend / market segment.
+ [...main.children].filter(el=>el.matches('section.grid.kpis')).forEach(el=>set(el,'overview'));
+ set(main.querySelector('#trend')?.closest('.card'),'overview');
+ set(main.querySelector('#segments')?.closest('.card'),'overview');
+ // Customer Intelligence: customer ranking only.
+ set(main.querySelector('#customerTopCompare'),'customers');
+ // Product Performance: top-product chart and separate annual ranking tables.
+ set(main.querySelector('#productTopCard'),'products');
+ set(main.querySelector('#productYearCompare'),'products');
+ // Salesperson Analysis and AI & Business Insights.
  set(main.querySelector('#salespeoplechart')?.closest('.card'),'salespeople');
  set(main.querySelector('#insightlist')?.closest('.card'),'insights');
- set(main.querySelector('.footnote'),'overview');
- set(main.querySelector('#xcompresentation'),'presentation');
+ // Monthly Control Center: executive comparison, collection and monthly controls.
+ set(main.querySelector('#monthlycontrol'),'monthlycontrol');
+ set(main.querySelector('#collection'),'monthlycontrol');
+ set(main.querySelector('#hist-sales26')?.closest('section'),'monthlycontrol');
+ // Dedicated analysis pages.
+ set(main.querySelector('#customerhealth'),'customerhealth');
+ set(main.querySelector('#productmix'),'productmix');
+ set(main.querySelector('#dataquality'),'dataquality');
+ set(main.querySelector('#transactions'),'transactions');
+ // Data maintenance, reports and source notes belong in Data Quality & Reports.
+ const importSection=main.querySelector('#importstatus')?.closest('section');
+ set(importSection,'dataquality');
+ set(main.querySelector('.footnote'),'dataquality');
  function showPage(page){
    links.forEach(a=>a.classList.toggle('active',a.dataset.page===page));
    main.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('page-hidden',el.dataset.page!==page));
-   main.querySelectorAll('.grid[data-mixed-grid]').forEach(grid=>{
+   // Recalculate only shared overview grids. Dedicated pages keep their own page visibility.
+   main.querySelectorAll('.grid[data-mixed-grid]:not([data-page])').forEach(grid=>{
      const visible=[...grid.children].some(child=>!child.classList.contains('page-hidden'));
      grid.classList.toggle('page-hidden',!visible);
    });
@@ -214,7 +230,6 @@ function initPageNavigation(){
  const initial=location.hash.slice(1);
  showPage(links.some(a=>a.dataset.page===initial)?initial:'overview');
 }
-
 initPageNavigation();
 setup();renderCollection();refreshExtraKpis();
 </script></body></html>
