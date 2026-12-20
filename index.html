@@ -140,25 +140,27 @@ function apply(){const scope=$('businessScope').value,m=$('month').value,c=$('cu
 function sum(a,k){return a.reduce((v,x)=>v+(Number(x[k])||0),0)}function group(a,k){const o={};a.forEach(x=>{const n=x[k]||'Unclassified';o[n]=(o[n]||0)+(Number(x.AmountOMR)||0)});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
 
 function renderHistoricalComparisons(){
- const rows=filtered;
+ const scope=$('businessScope').value,c=$('customer').value,p=$('product').value,sp=$('salesperson').value;
+ const rows=DATA.filter(x=>(scope==='all'||(scope==='oman'&&x.Country==='Oman')||(scope==='export'&&x.Country==='Yemen')||(scope==='nader'&&Number(x.SalespersonCode)===2991))&&(c==='all'||x.CustomerName===c)&&(p==='all'||x.ProductName===p)&&(sp==='all'||x.Salesperson===sp));
+ const janNov=rows.filter(x=>Number(x.MonthNumber)>=1&&Number(x.MonthNumber)<=11);
  const money=n=>new Intl.NumberFormat('en-OM',{maximumFractionDigits:0}).format(Number(n)||0);
  const fmt=n=>'RO '+money(n);
- const sales=sum(rows,'AmountOMR'),customers=new Set(rows.map(x=>x.CustomerCode).filter(Boolean)).size,mt=sum(rows,'WeightMT'),real=mt?sales/mt:0;
+ const sales=sum(janNov,'AmountOMR'),customers=new Set(janNov.map(x=>x.CustomerCode).filter(Boolean)).size,mt=sum(janNov,'WeightMT'),real=mt?sales/mt:0;
  const setText=(id,v)=>{const el=$(id);if(el)el.textContent=v};
  setText('hist-sales26',fmt(sales));setText('hist-customers26',customers.toLocaleString('en-US'));
  setText('hist-volume26',money(mt));setText('hist-realization26',money(real));
  const oldMonths=[36562,16165,34761,32533,32975,29747,33161,37655,25834,31769,31818];
- const months=oldMonths.map((v,i)=>sum(rows.filter(x=>Number(x.MonthNumber)===i+1),'AmountOMR'));
+ const months=oldMonths.map((v,i)=>sum(janNov.filter(x=>Number(x.MonthNumber)===i+1),'AmountOMR'));
  const oldCustomers=['TAWOOS INDUSTRIAL SERVICES CO. SAOC','TRADING & CATERING ENTP','MEHUL ENTERPRISES - WADI KABIR','AL ATHNAIN CO. LLC - GHALA','SOCAT LLC - AL KHUWAIR','ROP (GENERAL DEPT OF PRISONS) SAMAYIL','ALTANMIA ALUTAYZA TRADE LLC','OMAN INTERNATIONAL GROUP - WATAYAH','ROYAL GUARD OF OMAN','ETHAD ENGINEERS OF BUSINESES'];
- const newCustomers=group(rows,'CustomerName').slice(0,10);
+ const newCustomers=group(janNov,'CustomerName').slice(0,10);
  const customerBody=$('hist-customer-rows');
  if(customerBody) customerBody.innerHTML=Array.from({length:10},(_,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(oldCustomers[i])+'</td><td>'+(newCustomers[i]?esc(newCustomers[i][0]):'—')+'</td><td class="num">'+(newCustomers[i]?money(newCustomers[i][1]):'—')+'</td></tr>').join('');
  const oldProducts=[['Bahar Det. Powder FB 20 kg',55040],['Spark Bleach 20 kg',53794],['Site Det. Powder 20 kg Institution',37530],['Bahar Plus DW Liquid 12 x 900 ml',24254],['Dzire Ultra Toilet Soap 72 x 75 gm Milk',13686],['Dzire Ultra Toilet Soap 72 x 75 gm Lav',11974],['Dzire Ultra Toilet Soap 72 x 75 gm Pearl',11810],['Bahar Det. Powder FB 25 kg PLR Bag',10357],['Nada Toilet Soap 72 x 60 gm Blue',7419],['Bahar Det. Powder FB 48 x 100 gm Box',7210]];
- const newProducts=group(rows,'ProductName').slice(0,10);
+ const newProducts=group(janNov,'ProductName').slice(0,10);
  const productBody=$('hist-product-rows');
  if(productBody) productBody.innerHTML=Array.from({length:10},(_,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(oldProducts[i][0])+'</td><td class="num">'+money(oldProducts[i][1])+'</td><td>'+(newProducts[i]?esc(newProducts[i][0]):'—')+'</td><td class="num">'+(newProducts[i]?money(newProducts[i][1]):'—')+'</td></tr>').join('');
  const monthBody=$('hist-month-rows');
- if(monthBody) monthBody.innerHTML=oldMonths.map((v,i)=>{const n=months[i]||0,p=v?(n/v-1)*100:0;return '<tr><td>'+monthNames[i]+'</td><td class="num">'+money(v)+'</td><td class="num">'+money(n)+'</td><td class="num">'+(p>=0?'+':'')+p.toFixed(1)+'%</td></tr>'}).join('');
+ if(monthBody) monthBody.innerHTML=oldMonths.map((v,i)=>{const n=months[i]||0,pct=v?(n/v-1)*100:0;return '<tr><td>'+monthNames[i]+'</td><td class="num">'+money(v)+'</td><td class="num">'+money(n)+'</td><td class="num">'+(pct>=0?'+':'')+pct.toFixed(1)+'%</td></tr>'}).join('');
  const oldTotal=oldMonths.reduce((a,b)=>a+b,0),newTotal=months.reduce((a,b)=>a+b,0),growth=(newTotal/oldTotal-1)*100;
  setText('hist-month-total',money(newTotal));setText('hist-month-growth',(growth>=0?'+':'')+growth.toFixed(1)+'%');
 }
