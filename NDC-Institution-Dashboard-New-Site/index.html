@@ -348,8 +348,7 @@ function initPageNavigation(){
  main.querySelectorAll('.grid.kpis').forEach(el=>set(el,'overview'));
  const importStatus=main.querySelector('#importstatus');set(importStatus?.closest('section'),'dataquality');
  set(main.querySelector('#collection'),'monthlycontrol');
- // Keep the executive overview focused; place the snapshot with business insights.
- set(main.querySelector('#snapshot')?.closest('.card'),'insights');
+ // Performance Snapshot stays within Monthly Control, its parent section.
  // Dedicated full-width pages.
  ['monthlycontrol','customerhealth','productmix','dataquality','managementreview','transactions'].forEach(id=>set(main.querySelector('#'+id),id));
  // Overview cards.
