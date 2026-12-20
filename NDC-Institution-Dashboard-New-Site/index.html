@@ -69,7 +69,62 @@ html,body{background:#f3eee6!important;color:#292722!important;max-width:100%;ov
 #trend svg text{fill:#82796d!important}
 .barrow .fill{background:linear-gradient(90deg,#9c653b,#d5a06b)!important}
 .status-good{color:#47745d!important}.status-warn{color:#a56c3e!important}.status-bad{color:#b45f50!important}
-</style></head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div><strong>NDC</strong><small>INSTITUTION SALES 360</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview" data-page="overview"><span class="ico">◈</span>Overview</a><a href="#customers" data-page="customers"><span class="ico">♙</span>Customer Intelligence</a><a href="#products" data-page="products"><span class="ico">▣</span>Product Performance</a><a href="#salespeople" data-page="salespeople"><span class="ico">♧</span>Salesperson Analysis</a><a href="#insights" data-page="insights"><span class="ico">✧</span>AI & Business Insights</a><a href="#monthlycontrol" data-page="monthlycontrol"><span class="ico">◷</span>Monthly Control Center</a><a href="#customerhealth" data-page="customerhealth"><span class="ico">♧</span>Customer Health</a><a href="#productmix" data-page="productmix"><span class="ico">▦</span>Product & Sales Analysis</a><a href="#dataquality" data-page="dataquality"><span class="ico">✓</span>Data Quality & Reports</a><a href="#transactions" data-page="transactions"><span class="ico">▤</span>Transactions</a><a href="#managementreview" data-page="managementreview"><span class="ico">◫</span> Executive Business Review</a></nav><div class="navlabel">DATA SCOPE</div><div class="sidefoot"><b>Total Institution Business</b><p>Oman + Export · 2026 source data<br>Use filters for Oman, Export or Nader Institution.</p></div></aside><main class="main" id="overview"><header class="top"><div><div class="eyebrow">NATIONAL DETERGENT COMPANY SAOG</div><h1>Institution Sales Intelligence 360</h1><div class="sub">Total Institution Business · Oman & Export · 2026</div></div><div class="actions"><span class="status">● DATA LOADED</span><span class="pill">Jan – Dec 15, 2026</span><button class="pill" onclick="downloadCSV()">↓ Export filtered data</button></div></header>
+</style>
+<style id="executive-review-theme">
+.management-review{background:#fffdf9!important;border:1px solid #e7ddcf!important;color:#302b25!important;padding:20px!important;box-shadow:0 10px 30px rgba(65,48,29,.07)!important}
+.management-review .review-heading{align-items:flex-start;gap:14px;flex-wrap:wrap}
+.management-review .review-heading h2{color:#302b25}
+.management-review .review-heading span,.management-review .review-note{color:#82796d}
+.management-review .review-source-note{background:#f8f0e6;border:1px solid #e7ddcf;border-left:3px solid #b87842;border-radius:10px;padding:12px 14px;color:#6f6254;font-size:11px;line-height:1.65;margin:0 0 15px}
+.management-review .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}
+.management-review .review-kpi{background:#fffaf4!important;border:1px solid #e7ddcf!important;border-radius:13px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.management-review .review-kpi span{font-size:10px;color:#82796d}
+.management-review .review-kpi strong{font-size:21px;color:#8b5c37!important;letter-spacing:-.03em}
+.management-review .review-kpi small{font-size:9px;color:#958777}
+.management-review .review-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0}
+.management-review .review-grid-compact .review-kpi strong{font-size:18px}
+.management-review .review-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px;align-items:stretch}
+.management-review .review-panel{background:#fffdf9!important;border:1px solid #e7ddcf!important;border-radius:14px;padding:15px;min-width:0;color:#554c42}
+.management-review .review-panel h3{color:#7f542f!important;font-size:13px;margin:0 0 12px}
+.management-review .review-table{width:100%;min-width:0;border-collapse:collapse;font-size:10px;white-space:normal}
+.management-review .review-table th{background:#f7f0e7!important;color:#806d58!important;border-bottom:1px solid #e7ddcf;padding:9px 8px;position:sticky;top:0;text-align:left}
+.management-review .review-table td{color:#554c42!important;border-bottom:1px solid #f0e8de;padding:8px;vertical-align:top}
+.management-review .review-table td.num,.management-review .review-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.management-review .review-table tr:hover td{background:#fcf7f0}
+.management-review .review-table tfoot td,.management-review .review-total td{background:#f8f0e6!important;color:#6f4c2e!important;font-weight:700}
+.management-review .review-note{font-size:10px;line-height:1.6;margin:10px 0 0}
+.management-review .review-highlight{display:flex;justify-content:space-between;gap:10px;background:#f8f0e6;border-radius:9px;padding:12px;margin-top:12px;font-size:10px;color:#82796d}
+.management-review .review-highlight b{color:#8b5c37}
+.management-review .review-target-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.management-review .review-target{background:#fffaf4;border:1px solid #e7ddcf;border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.management-review .review-target span{font-size:10px;color:#82796d}
+.management-review .review-target b{font-size:14px;color:#6f6254}
+.management-review .review-target strong{font-size:19px;color:#8b5c37}
+.management-review .review-target small{font-size:9px;color:#82796d}
+.management-review .review-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.management-review .review-project{background:#fffaf4;border:1px solid #e7ddcf;border-radius:11px;padding:13px;min-width:0}
+.management-review .review-project>b{color:#8b5c37;font-size:12px}
+.management-review .review-project ul{margin:9px 0;padding-left:17px;color:#6f6254;font-size:10px;line-height:1.7}
+.management-review .review-project span{font-size:9px;color:#82796d}
+.management-review .review-activity{padding:11px 0;border-bottom:1px solid #eee5da;display:flex;flex-direction:column;gap:4px}
+.management-review .review-activity b{font-size:11px;color:#8b5c37}
+.management-review .review-activity span{font-size:10px;color:#82796d}
+.management-review .review-pipeline{display:grid;gap:14px}
+.management-review .review-pipeline>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.management-review .review-pipeline b{font-size:11px;color:#6f6254}
+.management-review .review-pipeline strong{font-size:16px;color:#8b5c37}
+.management-review .review-pipeline span{grid-column:1/-1;font-size:10px;color:#82796d}
+.management-review .review-track{height:7px;background:#eee5da;border-radius:9px;overflow:hidden;grid-column:1/-1}
+.management-review .review-track i{display:block;height:100%;background:linear-gradient(90deg,#9c653b,#d5a06b);border-radius:9px}
+.management-review .review-issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.management-review .review-issues>div{background:#fffaf4;border:1px solid #e7ddcf;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.management-review .review-issues b{font-size:11px;color:#8b5c37}
+.management-review .review-issues span{font-size:10px;color:#82796d}
+.management-review .review-footer{border-top:1px solid #eee5da;padding-top:12px;margin-top:4px}
+@media(max-width:900px){.management-review .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.management-review .review-project-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.management-review{padding:13px!important}.management-review .review-grid,.management-review .review-cols,.management-review .review-target-grid,.management-review .review-project-grid,.management-review .review-issues{grid-template-columns:minmax(0,1fr)}.management-review .review-grid-compact{grid-template-columns:1fr 1fr}.management-review .review-table{font-size:9px}.management-review .review-table th,.management-review .review-table td{padding:7px 5px}}
+</style>
+</head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div><strong>NDC</strong><small>INSTITUTION SALES 360</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview" data-page="overview"><span class="ico">◈</span>Overview</a><a href="#customers" data-page="customers"><span class="ico">♙</span>Customer Intelligence</a><a href="#products" data-page="products"><span class="ico">▣</span>Product Performance</a><a href="#salespeople" data-page="salespeople"><span class="ico">♧</span>Salesperson Analysis</a><a href="#insights" data-page="insights"><span class="ico">✧</span>AI & Business Insights</a><a href="#monthlycontrol" data-page="monthlycontrol"><span class="ico">◷</span>Monthly Control Center</a><a href="#customerhealth" data-page="customerhealth"><span class="ico">♧</span>Customer Health</a><a href="#productmix" data-page="productmix"><span class="ico">▦</span>Product & Sales Analysis</a><a href="#dataquality" data-page="dataquality"><span class="ico">✓</span>Data Quality & Reports</a><a href="#transactions" data-page="transactions"><span class="ico">▤</span>Transactions</a><a href="#managementreview" data-page="managementreview"><span class="ico">◫</span> Executive Business Review</a></nav><div class="navlabel">DATA SCOPE</div><div class="sidefoot"><b>Total Institution Business</b><p>Oman + Export · 2026 source data<br>Use filters for Oman, Export or Nader Institution.</p></div></aside><main class="main" id="overview"><header class="top"><div><div class="eyebrow">NATIONAL DETERGENT COMPANY SAOG</div><h1>Institution Sales Intelligence 360</h1><div class="sub">Total Institution Business · Oman & Export · 2026</div></div><div class="actions"><span class="status">● DATA LOADED</span><span class="pill">Jan – Dec 15, 2026</span><button class="pill" onclick="downloadCSV()">↓ Export filtered data</button></div></header>
 <section class="card" data-page="overview" style="margin-bottom:14px"><div class="sectionhead"><h2>Excel Data Update</h2><span id="importstatus">Ready · Current dashboard data loaded</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="pill" style="cursor:pointer">↑ Import Sales Excel <input id="salesUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><label class="pill" style="cursor:pointer">↑ Import Collection Excel <input id="collectionUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><span class="hint">Imports apply in this browser session. Shared online updates require database connection.</span></div></section>
 <div class="filters"><label>FILTERS</label><select class="filter" id="businessScope"><option value="all">Total Institution Business</option><option value="oman">Oman</option><option value="export">Export</option><option value="nader">Nader Institution</option></select><select class="filter" id="month"><option value="all">All months</option></select><select class="filter" id="customer"><option value="all">All customers</option></select><select class="filter" id="product"><option value="all">All products</option></select><select class="filter" id="salesperson"><option value="all">All salespersons</option></select><button class="pill" onclick="resetFilters()">Reset</button></div>
 <section class="grid kpis" data-page="overview"><div class="card"><div class="kpihead">Recorded Sales Value <span class="kpiicon">↗</span></div><div class="value" id="sales">—</div><div class="hint">OMR · source AmountOMR</div></div><div class="card"><div class="kpihead">Transaction Lines <span class="kpiicon">▤</span></div><div class="value" id="lines">—</div><div class="hint">Source rows in current business scope</div></div><div class="card"><div class="kpihead">Active Customers <span class="kpiicon">♙</span></div><div class="value" id="customers" data-page="customers">—</div><div class="hint">Unique customer codes in selection</div></div><div class="card"><div class="kpihead">Products Sold <span class="kpiicon">▣</span></div><div class="value" id="products" data-page="products">—</div><div class="hint">Unique item codes in selection</div></div></section>
@@ -83,73 +138,164 @@ html,body{background:#f3eee6!important;color:#292722!important;max-width:100%;ov
 <section class="grid row2" id="dataquality" data-page="dataquality"><div class="card"><div class="sectionhead"><h2>Data Quality Monitor</h2><span>Read-only checks</span></div><div id="qualitylist" class="insightlist"></div></div><div class="card"><div class="sectionhead"><h2>Reports Center</h2><span>Export current filtered records</span></div><p class="muted">Exports use the active business scope, month, customer, product, salesperson and search filters.</p><div class="reportactions"><button class="pill" onclick="downloadCSV()">↓ Export filtered CSV</button><button class="pill" onclick="downloadSummaryCSV()">↓ Export monthly summary</button><button class="pill" onclick="window.print()">▤ Print / Save PDF</button></div><p class="muted" style="margin-top:12px">For PDF, choose “Save as PDF” in the browser print dialog. No targets or unsupported forecasts are assumed.</p></div></section>
 
 <section class="card management-review" id="managementreview" data-page="managementreview">
-  <div class="sectionhead"><h2>Executive Business Review · Complete X COM Replacement</h2><span>All relevant X COM historical and strategic content integrated · 2026 dashboard figures retained as the approved source</span></div>
-  <div class="review-grid">
-    <div class="review-kpi"><span>2025 Total Sales · Jan–Nov</span><strong>RO 342,980</strong></div>
-    <div class="review-kpi"><span>Active Customers · 2025</span><strong>46</strong></div>
-    <div class="review-kpi"><span>Volume · 2025</span><strong>610 MT</strong></div>
-    <div class="review-kpi"><span>Realization · 2025</span><strong>RO 562 / MT</strong></div>
-    <div class="review-kpi"><span>Tenders · 2025</span><strong>14</strong><small>Value: RO 145,364</small></div>
-    <div class="review-kpi"><span>Export Sales · 2025</span><strong>RO 2,794</strong><small>1 export customer</small></div>
+  <div class="sectionhead review-heading">
+    <div><h2>Executive Business Review</h2><span>Institution performance · historical baseline, current results, targets and strategic projects</span></div>
+    <button class="pill" onclick="window.print()">▤ Print / Save PDF</button>
   </div>
+  <div class="review-source-note"><b>Data sources:</b> 2025 historical figures and 2026 target plans are taken from X COM November 2026. 2026 actual sales, customer rankings, product rankings, volume and export results are calculated from the approved dashboard dataset. X COM's 2026 actual sales figures are not substituted into the dashboard.</div>
+
+  <div class="review-grid">
+    <div class="review-kpi"><span>2025 Sales · Jan–Nov</span><strong>RO 342,980</strong><small>X COM historical baseline</small></div>
+    <div class="review-kpi"><span>2026 Sales · Jan–Nov</span><strong id="er-sales26">—</strong><small id="er-sales-growth">Current approved dataset</small></div>
+    <div class="review-kpi"><span>Active Customers · 2025</span><strong>46</strong><small>X COM historical baseline</small></div>
+    <div class="review-kpi"><span>Active Customers · 2026</span><strong id="er-customers26">—</strong><small id="er-customer-growth">Current approved dataset</small></div>
+    <div class="review-kpi"><span>Volume · 2025</span><strong>610 MT</strong><small>Historical baseline</small></div>
+    <div class="review-kpi"><span>Volume · 2026</span><strong id="er-volume26">—</strong><small>Current approved dataset</small></div>
+  </div>
+
   <div class="review-cols">
     <div class="review-panel">
-      <h3>2025 Monthly Sales · RO</h3>
-      <table class="review-table"><thead><tr><th>Month</th><th class="num">Sales (RO)</th></tr></thead><tbody>
-      <tr><td>January</td><td class="num">36,562</td></tr><tr><td>February</td><td class="num">16,165</td></tr><tr><td>March</td><td class="num">34,761</td></tr><tr><td>April</td><td class="num">32,533</td></tr><tr><td>May</td><td class="num">32,975</td></tr><tr><td>June</td><td class="num">29,747</td></tr><tr><td>July</td><td class="num">33,161</td></tr><tr><td>August</td><td class="num">37,655</td></tr><tr><td>September</td><td class="num">25,834</td></tr><tr><td>October</td><td class="num">31,769</td></tr><tr><td>November</td><td class="num">31,818</td></tr>
-      <tr class="review-total"><td><b>Total Jan–Nov</b></td><td class="num"><b>342,980</b></td></tr></tbody></table>
+      <h3>Monthly Sales · 2025 vs 2026</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>Month</th><th class="num">2025 · X COM</th><th class="num">2026 · Current</th><th class="num">Change</th></tr></thead><tbody id="er-monthly-sales"></tbody></table></div>
+      <p class="review-note">Both periods are compared January–November. 2026 values are recalculated from the current dashboard data.</p>
     </div>
     <div class="review-panel">
-      <h3>2025 Top 10 Customers</h3>
-      <table class="review-table"><thead><tr><th>Customer</th></tr></thead><tbody>
-      <tr><td>TAWOOS INDUSTRIAL SERVICES CO. SAOC</td></tr><tr><td>TRADING & CATERING ENTP</td></tr><tr><td>MEHUL ENTERPRISES - WADI KABIR</td></tr><tr><td>AL ATHNAIN CO. LLC - GHALA</td></tr><tr><td>SOCAT LLC - AL KHUWAIR</td></tr><tr><td>ROP (GENERAL DEPT OF PRISONS) SAMAYIL</td></tr><tr><td>ALTANMIA ALUTAYZA TRADE LLC</td></tr><tr><td>OMAN INTERNATIONAL GROUP - WATAYAH</td></tr><tr><td>ROYAL GUARD OF OMAN</td></tr><tr><td>ETHAD ENGINEERS OF BUSINESES</td></tr>
+      <h3>Volume & Realization</h3>
+      <table class="review-table"><thead><tr><th>Measure</th><th class="num">2025 · X COM</th><th class="num">2026 · Current</th></tr></thead><tbody>
+        <tr><td>Volume (MT)</td><td class="num">610</td><td class="num" id="er-volume-table">—</td></tr>
+        <tr><td>Realization (RO / MT)</td><td class="num">562</td><td class="num" id="er-realization26">—</td></tr>
       </tbody></table>
-    </div>
-    <div class="review-panel">
-      <h3>2025 Top 10 Products by Value</h3>
-      <table class="review-table"><thead><tr><th>Product</th><th class="num">RO</th></tr></thead><tbody>
-      <tr><td>Bahar Det. Powder FB 20 kg</td><td class="num">55,040</td></tr><tr><td>Spark Bleach 20 kg</td><td class="num">53,794</td></tr><tr><td>Site Det. Powder 20 kg Institution</td><td class="num">37,530</td></tr><tr><td>Bahar Plus DW Liquid 12 x 900 ml</td><td class="num">24,254</td></tr><tr><td>Dzire Ultra Toilet Soap 72 x 75 gm Milk</td><td class="num">13,686</td></tr><tr><td>Dzire Ultra Toilet Soap 72 x 75 gm Lav</td><td class="num">11,974</td></tr><tr><td>Dzire Ultra Toilet Soap 72 x 75 gm Pearl</td><td class="num">11,810</td></tr><tr><td>Bahar Det. Powder FB 25 kg PLR Bag</td><td class="num">10,357</td></tr><tr><td>Nada Toilet Soap 72 x 60 gm Blue</td><td class="num">7,419</td></tr><tr><td>Bahar Det. Powder FB 48 x 100 gm Box</td><td class="num">7,210</td></tr>
-      </tbody></table>
-    </div>
-    <div class="review-panel">
-      <h3>WIG Register · 2025 Values</h3>
-      <table class="review-table"><thead><tr><th>Initiative</th><th>Start</th><th>Finish</th><th class="num">2025 RO</th></tr></thead><tbody>
-      <tr><td>AYAM Re-launch</td><td>Feb-25</td><td>May-25</td><td class="num">1,557</td></tr><tr><td>Nader (INS)</td><td>Jun-25</td><td>Ongoing</td><td class="num">0</td></tr><tr><td>Private Label</td><td>Jan-26</td><td>Apr-26</td><td class="num">0</td></tr><tr><td>V-Care</td><td>May-26</td><td>Aug-26</td><td class="num">0</td></tr><tr class="review-total"><td colspan="3"><b>Total WIG value 2025</b></td><td class="num"><b>1,557</b></td></tr></tbody></table>
-      <h3 class="review-subhead">Ongoing Projects · Status from X COM</h3>
-      <ul class="review-list"><li><b>Medical:</b> Samples and market prices received; vendors identified. Finalize details and decide by Dec 2026.</li><li><b>DG – Qatar:</b> Samples and market prices received; finalize details and match samples. Decision by Dec 2026.</li><li><b>Bar Soap:</b> Samples received from Jordan and Savoon; finalize details and meet Savoon. Decision by Dec 2026.</li></ul>
-    </div>
-    <div class="review-panel">
-      <h3>Export Pipeline & Cancelled Orders</h3>
-      <table class="review-table"><thead><tr><th>Pipeline · Q4 2026</th><th class="num">Expected USD</th><th class="num">Paid USD</th></tr></thead><tbody><tr><td>Yemen</td><td class="num">180,000</td><td class="num">77,000</td></tr><tr><td>Somalia</td><td class="num">19,000</td><td class="num">9,500</td></tr></tbody></table>
-      <p class="review-note">Cancelled export orders reported by X COM: Ali Bin Seed (Yemen) USD 13,000; Private Label (KSA) USD 78,000; Bulk Detergent Powder (Yemen) USD 52,000; Bulk Detergent Powder (Oman) USD 27,000. Total: <b>USD 170,000</b>.</p>
-    </div>
-    <div class="review-panel">
-      <h3>Management Issues Highlighted</h3>
-      <ul class="review-list"><li>Shortage of raw materials and packaging materials (RM & PM).</li><li>Pricing challenges.</li><li>Logistics issues across international and local markets.</li></ul>
-      <p class="review-note">Historical 2025 figures above are kept separate from the 2026 live transaction dataset. No 2026 values from X COM have been imported.</p>
+      <div class="review-highlight"><span>2025 baseline realization</span><b>RO 562 / MT</b></div>
     </div>
   </div>
 
-  <div class="sectionhead" style="margin-top:28px"><h2>Full X COM Monthly Review · 15 Sections</h2><span>Complete source content integrated into the dashboard</span></div>
-  <div class="review-xcom-integrated">
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">01 · EXECUTIVE OVERVIEW</div><h2>2025 vs. 2026 Performance</h2><p class="xcom-lead">Local & Export Performance Review · Commercial Performance · January–November 2026</p><div class="xcom-statgrid"><div><small>Total Sales · 2025</small><strong>RO 342,980</strong></div><div><small>Total Sales · 2026</small><strong>RO 484,067</strong></div><div><small>Year-on-year Growth</small><strong class="positive">+41.1%</strong></div></div><p class="xcom-note">Source: X COM Monthly Review – November 2026. These figures are shown as reported in X COM and kept separate from the live transaction dataset.</p></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">02 · CLIENT BASE</div><h2>Active Clients & Performance Mapping</h2><div class="xcom-statgrid"><div><small>Active Clients · 2025</small><strong>46</strong></div><div><small>Active Clients · 2026</small><strong>60</strong></div><div><small>Growth</small><strong class="positive">+30%</strong></div></div><p class="xcom-lead">The active client base expanded by 14 clients compared with 2025.</p></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">03 · CUSTOMER RANKING</div><h2>Top 10 Customers · 2025 vs. 2026</h2><div class="xcom-twocol"><div><h3>2025</h3><ol><li>TAWOOS INDUSTRIAL SERVICES CO. SAOC</li><li>TRADING & CATERING ENTP</li><li>MEHUL ENTERPRISES - WADI KABIR</li><li>AL ATHNAIN CO. LLC - GHALA</li><li>SOCAT LLC - AL KHUWAIR</li><li>ROP (GENERAL DEPT OF PRISONS) SAMAYIL</li><li>ALTANMIA ALUTAYZA TRADE LLC</li><li>OMAN INTERNATIONAL GROUP - WATAYAH</li><li>ROYAL GUARD OF OMAN</li><li>ETHAD ENGINEERS OF BUSINESES</li></ol></div><div><h3>2026</h3><ol><li>TAWOOS INDUSTRIAL SERVICES CO.SAOC</li><li>AL TANMIA AL MUTAYZA TRADE LLC</li><li>TRADING & CATERING ENTP -WADI KABIR</li><li>AL NIBAL FOR GENERAL TRADING AND IMPORT</li><li>AL ATHNAIN CO. LLC - GHALA</li><li>MEHUL ENTERPRISES - WADI KABIR</li><li>SOCAT LLC - AL KHUWAIR</li><li>DHOFAR GLOBAL COMPANY LLC</li><li>ALI BIN SEED HAMED TRADING & IMPORT</li><li>AL NAB'A SUPPLIES & CATERING SERVIC</li></ol></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">04 · TENDERS</div><h2>Tenders · January–November</h2><div class="xcom-statgrid"><div><small>Tenders · 2025</small><strong>14</strong><small>Value RO 145,364</small></div><div><small>Tenders · 2026</small><strong>15</strong><small>Value RO 151,973</small></div><div><small>Value Growth</small><strong class="positive">+4.5%</strong></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">05 · PRODUCT PERFORMANCE</div><h2>Top 10 Items by Value · 2025 vs. 2026</h2><div class="xcom-tablewrap"><table><thead><tr><th>#</th><th>2025 Item</th><th class="num">RO</th><th>2026 Item</th><th class="num">RO</th></tr></thead><tbody>
- <tr><td>1</td><td>Bahar Det. Powder FB 20 kg</td><td class="num">55,040</td><td>Spark Bleach Powder 25 kg Bucket</td><td class="num">64,597</td></tr><tr><td>2</td><td>Spark Bleach 20 kg</td><td class="num">53,794</td><td>Site Det. Powder 20 kg Institution</td><td class="num">64,267</td></tr><tr><td>3</td><td>Site Det. Powder 20 kg Institution</td><td class="num">37,530</td><td>Bahar Det. Powder FB 25 kg</td><td class="num">44,977</td></tr><tr><td>4</td><td>Bahar Plus DW Liquid 12 x 900 ml</td><td class="num">24,254</td><td>Bahar Det. Powder FB 20 kg PLR Bag</td><td class="num">37,533</td></tr><tr><td>5</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Milk</td><td class="num">13,686</td><td>Bahar Plus DW Liquid 12 x 900 ml Lemon</td><td class="num">21,219</td></tr><tr><td>6</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Lav</td><td class="num">11,974</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Milk</td><td class="num">13,106</td></tr><tr><td>7</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Pearl</td><td class="num">11,810</td><td>Ayam Det. Powder 100 x 100gms sachet</td><td class="num">9,984</td></tr><tr><td>8</td><td>Bahar Det. Powder FB 25 kg PLR Bag</td><td class="num">10,357</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Pearl</td><td class="num">8,462</td></tr><tr><td>9</td><td>Nada Toilet Soap 72 x 60 gm Blue</td><td class="num">7,419</td><td>Bahar Plus DW Liquid 6 x (2 pc 800 ml + 400 ml)</td><td class="num">8,125</td></tr><tr><td>10</td><td>Bahar Det. Powder FB 48 x 100 gm Box</td><td class="num">7,210</td><td>Site Det. Powder 48 x 100 gm Box</td><td class="num">6,976</td></tr></tbody></table></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">06 · VOLUME & REALIZATION</div><h2>Volume (MT) and Realization</h2><div class="xcom-statgrid"><div><small>Volume · 2025</small><strong>610 MT</strong></div><div><small>Volume · 2026</small><strong>1,094 MT</strong><small class="positive">+79%</small></div><div><small>Realization · 2025 → 2026</small><strong>562 → 442</strong><small class="negative">−21% · RO / MT</small></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">07 · NEW PRODUCTS</div><h2>New Product Launches & Sales Value</h2><p class="xcom-lead">January–November 2026</p><div class="xcom-statgrid"><div><small>Private Label</small><strong>RO 18,274</strong></div><div><small>New Products</small><strong>RO 33,476</strong></div><div><small>Total</small><strong>RO 51,750</strong></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">08 · WIG PERFORMANCE</div><h2>WIGs · January–November 2025 & 2026</h2><div class="xcom-tablewrap"><table><thead><tr><th>WIG Title</th><th>Start</th><th>Finish</th><th class="num">2025 RO</th><th class="num">2026 RO</th></tr></thead><tbody><tr><td>Re-launch AYAM</td><td>Feb-25</td><td>May-25</td><td class="num">1,557</td><td class="num">31,922</td></tr><tr><td>Nader (INS)</td><td>Jun-25</td><td>—</td><td class="num">0</td><td class="num">85,553</td></tr><tr><td>Private Label</td><td>Jan-26</td><td>Apr-26</td><td class="num">0</td><td class="num">18,274</td></tr><tr><td>V-care</td><td>May-26</td><td>Aug-26</td><td class="num">0</td><td class="num">1,554</td></tr></tbody></table></div><div class="xcom-statgrid compact"><div><small>Total WIG Value · 2025</small><strong>RO 1,557</strong></div><div><small>Total WIG Value · 2026</small><strong>RO 137,303</strong></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">09 · EXPORT PERFORMANCE</div><h2>Export (INS) · 2025 vs. 2026</h2><div class="xcom-statgrid"><div><small>Export Customers · 2025</small><strong>1</strong><small>Export Value RO 2,794</small></div><div><small>Export Customers · 2026</small><strong>2</strong><small>Export Value RO 67,189</small></div><div><small>Increase in Export Value</small><strong class="positive">+RO 64,395</strong><small>Customers +2 (as stated in X COM)</small></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">10 · INSTITUTION PERFORMANCE</div><h2>Target vs. Achievement · INS 2026</h2><div class="xcom-statgrid"><div><small>YTD Target</small><strong>RO 634,573</strong></div><div><small>YTD Achieved</small><strong>RO 484,067</strong></div><div><small>Achievement</small><strong>76.3%</strong></div></div><h3>Monthly Target vs Achievement · RO</h3><div class="xcom-tablewrap"><table><thead><tr><th>Month</th><th class="num">Target</th><th class="num">Achievement</th></tr></thead><tbody><tr><td>Jan</td><td class="num">55,425.54</td><td class="num">39,420</td></tr><tr><td>Feb</td><td class="num">34,851.63</td><td class="num">35,122</td></tr><tr><td>Mar</td><td class="num">57,831.81</td><td class="num">46,350</td></tr><tr><td>Apr</td><td class="num">58,275.45</td><td class="num">56,395</td></tr><tr><td>May</td><td class="num">62,227.53</td><td class="num">34,109</td></tr><tr><td>Jun</td><td class="num">55,740.11</td><td class="num">40,028</td></tr><tr><td>Jul</td><td class="num">66,149.87</td><td class="num">42,852</td></tr><tr><td>Aug</td><td class="num">71,241.06</td><td class="num">20,510</td></tr><tr><td>Sep</td><td class="num">52,612.34</td><td class="num">43,513</td></tr><tr><td>Oct</td><td class="num">61,520.99</td><td class="num">72,122</td></tr><tr><td>Nov</td><td class="num">58,697.26</td><td class="num">53,646</td></tr></tbody></table></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">11 · YEAR-ON-YEAR</div><h2>Achievement · 2025 vs. 2026</h2><div class="xcom-statgrid"><div><small>YTD 2025</small><strong>RO 342,980</strong></div><div><small>YTD 2026</small><strong>RO 484,067</strong></div><div><small>Growth</small><strong class="positive">+41.1%</strong></div></div><h3>Monthly Sales · RO</h3><div class="xcom-tablewrap"><table><thead><tr><th>Month</th><th class="num">2025</th><th class="num">2026</th></tr></thead><tbody><tr><td>Jan</td><td class="num">36,562</td><td class="num">39,420</td></tr><tr><td>Feb</td><td class="num">16,165</td><td class="num">35,122</td></tr><tr><td>Mar</td><td class="num">34,761</td><td class="num">46,350</td></tr><tr><td>Apr</td><td class="num">32,533</td><td class="num">56,395</td></tr><tr><td>May</td><td class="num">32,975</td><td class="num">34,109</td></tr><tr><td>Jun</td><td class="num">29,747</td><td class="num">40,028</td></tr><tr><td>Jul</td><td class="num">33,161</td><td class="num">42,852</td></tr><tr><td>Aug</td><td class="num">37,655</td><td class="num">20,510</td></tr><tr><td>Sep</td><td class="num">25,834</td><td class="num">43,513</td></tr><tr><td>Oct</td><td class="num">31,769</td><td class="num">72,122</td></tr><tr><td>Nov</td><td class="num">31,818</td><td class="num">53,646</td></tr></tbody></table></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">12 · EXPORT TARGET</div><h2>Export Target vs. Achievement · 2026</h2><div class="xcom-statgrid"><div><small>YTD Target</small><strong>RO 96,362</strong></div><div><small>YTD Achieved</small><strong>RO 67,189</strong></div><div><small>Achievement</small><strong>69.7%</strong></div></div><h3>Monthly Export Target vs Achievement · RO</h3><div class="xcom-tablewrap"><table><thead><tr><th>Month</th><th class="num">Target</th><th class="num">Achievement</th></tr></thead><tbody><tr><td>Jan</td><td class="num">10,114</td><td class="num">7,228</td></tr><tr><td>Feb</td><td class="num">5,927</td><td class="num">10,198</td></tr><tr><td>Mar</td><td class="num">9,511</td><td class="num">4,262</td></tr><tr><td>Apr</td><td class="num">9,105</td><td class="num">29,794</td></tr><tr><td>May</td><td class="num">9,428</td><td class="num">15,707</td></tr><tr><td>Jun</td><td class="num">7,962</td><td class="num">—</td></tr><tr><td>Jul</td><td class="num">9,449</td><td class="num">—</td></tr><tr><td>Aug</td><td class="num">10,177</td><td class="num">—</td></tr><tr><td>Sep</td><td class="num">7,516</td><td class="num">—</td></tr><tr><td>Oct</td><td class="num">8,788</td><td class="num">—</td></tr><tr><td>Nov</td><td class="num">8,385</td><td class="num">—</td></tr></tbody></table></div><p class="xcom-note">X COM only lists export achievement values for Jan–May; later months were not provided.</p></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">13 · LOCAL PERFORMANCE</div><h2>Local Target vs. Achievement · 2026</h2><div class="xcom-statgrid"><div><small>YTD Target</small><strong>RO 445,903</strong></div><div><small>YTD Achieved</small><strong>RO 398,515</strong></div><div><small>Achievement</small><strong>89.4%</strong></div></div><h3>Monthly Local Target vs Achievement · RO</h3><div class="xcom-tablewrap"><table><thead><tr><th>Month</th><th class="num">Target</th><th class="num">Achievement</th></tr></thead><tbody><tr><td>Jan</td><td class="num">42,480</td><td class="num">39,422</td></tr><tr><td>Feb</td><td class="num">25,369</td><td class="num">33,383</td></tr><tr><td>Mar</td><td class="num">41,852</td><td class="num">38,745</td></tr><tr><td>Apr</td><td class="num">41,885</td><td class="num">41,576</td></tr><tr><td>May</td><td class="num">43,371</td><td class="num">28,728</td></tr><tr><td>Jun</td><td class="num">38,222</td><td class="num">39,962</td></tr><tr><td>Jul</td><td class="num">45,360</td><td class="num">42,698</td></tr><tr><td>Aug</td><td class="num">48,851</td><td class="num">18,328</td></tr><tr><td>Sep</td><td class="num">36,077</td><td class="num">37,653</td></tr><tr><td>Oct</td><td class="num">42,186</td><td class="num">42,243</td></tr><tr><td>Nov</td><td class="num">40,250</td><td class="num">35,777</td></tr></tbody></table></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">14 · PROJECTS</div><h2>Ongoing Projects · 2026</h2><div class="xcom-projects"><div><h3>Medical</h3><p>✓ Samples received</p><p>✓ Market prices received</p><p>✓ Vendors identified</p><p>Current focus: Finalizing the details</p><b>Decision: Yes / No by Dec 2026</b></div><div><h3>DG – Qatar</h3><p>✓ Samples received</p><p>✓ Market prices received</p><p>Current focus: Finalizing details and matching their samples</p><b>Decision: Yes / No by Dec 2026</b></div><div><h3>Bar Soap</h3><p>✓ Samples received from Jordan</p><p>✓ Samples received from Savoon</p><p>Current focus: Finalizing details and meeting with Savoon</p><b>Decision: Yes / No by Dec 2026</b></div></div></article>
-<article class="xcom-slide active" style="display:block;min-height:0;margin:14px 0;page-break-inside:avoid"><div class="xcom-kicker">15 · EXPORT PIPELINE & CHALLENGES</div><h2>Export Orders, Pipeline & Key Issues</h2><h3>Cancelled Export Orders</h3><div class="xcom-tablewrap"><table><thead><tr><th>Project / Customer</th><th>Market</th><th class="num">Value USD</th><th>Reason</th></tr></thead><tbody><tr><td>Ali Bin Seed</td><td>Yemen</td><td class="num">13,000</td><td>Price revision</td></tr><tr><td>Private Label</td><td>KSA</td><td class="num">78,000</td><td>—</td></tr><tr><td>Bulk Detergent Powder</td><td>Yemen</td><td class="num">52,000</td><td>—</td></tr><tr><td>Bulk Detergent Powder</td><td>Oman</td><td class="num">27,000</td><td>—</td></tr><tr class="xcom-total"><td colspan="2">Total cancelled export value</td><td class="num">170,000</td><td>USD</td></tr></tbody></table></div><div class="xcom-twocol"><div><h3>Upcoming Projects · Q4 2026</h3><p><b>Yemen:</b> Expected USD 180,000 · USD 77,000 paid (43%).</p><p><b>Somalia:</b> Expected USD 19,000 · USD 9,500 paid (50%).</p></div><div><h3>Key Issues</h3><ul><li>Shortage of raw materials & packaging materials (RM & PM).</li><li>Pricing challenges.</li><li>Logistics issues for international and local markets.</li></ul></div></div></article>
+  <div class="review-cols">
+    <div class="review-panel">
+      <h3>Top 10 Customers · 2025 Historical Ranking</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>#</th><th>Customer</th></tr></thead><tbody>
+        <tr><td>1</td><td>TAWOOS INDUSTRIAL SERVICES CO. SAOC</td></tr>
+        <tr><td>2</td><td>TRADING & CATERING ENTP</td></tr>
+        <tr><td>3</td><td>MEHUL ENTERPRISES - WADI KABIR</td></tr>
+        <tr><td>4</td><td>AL ATHNAIN CO. LLC - GHALA</td></tr>
+        <tr><td>5</td><td>SOCAT LLC - AL KHUWAIR</td></tr>
+        <tr><td>6</td><td>ROP (GENERAL DEPT OF PRISONS) SAMAYIL</td></tr>
+        <tr><td>7</td><td>ALTANMIA ALUTAYZA TRADE LLC</td></tr>
+        <tr><td>8</td><td>OMAN INTERNATIONAL GROUP - WATAYAH</td></tr>
+        <tr><td>9</td><td>ROYAL GUARD OF OMAN</td></tr>
+        <tr><td>10</td><td>ETHAD ENGINEERS OF BUSINESES</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="review-panel">
+      <h3>Top 10 Customers · 2026 Current Dataset</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>#</th><th>Customer</th><th class="num">Sales (RO)</th></tr></thead><tbody id="er-top-customers"></tbody></table></div>
+      <p class="review-note">Live ranking from the approved dashboard dataset, not the X COM 2026 reported ranking.</p>
+    </div>
   </div>
-  <p class="review-note">Source: X COM Monthly Review – November 2026. The 15 original report sections are now available inside Executive Business Review. Live transaction KPIs remain based on the approved dashboard dataset; X COM reported figures are identified as source-reported and are not silently merged into live transaction calculations.</p>
+
+  <div class="review-cols">
+    <div class="review-panel">
+      <h3>Top 10 Products by Value · 2025 Historical</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>#</th><th>Product</th><th class="num">Sales (RO)</th></tr></thead><tbody>
+        <tr><td>1</td><td>Bahar Det. Powder FB 20 kg</td><td class="num">55,040</td></tr>
+        <tr><td>2</td><td>Spark Bleach 20 kg</td><td class="num">53,794</td></tr>
+        <tr><td>3</td><td>Site Det. Powder 20 kg Institution</td><td class="num">37,530</td></tr>
+        <tr><td>4</td><td>Bahar Plus DW Liquid 12 x 900 ml</td><td class="num">24,254</td></tr>
+        <tr><td>5</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Milk</td><td class="num">13,686</td></tr>
+        <tr><td>6</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Lav</td><td class="num">11,974</td></tr>
+        <tr><td>7</td><td>Dzire Ultra Toilet Soap 72 x 75 gm Pearl</td><td class="num">11,810</td></tr>
+        <tr><td>8</td><td>Bahar Det. Powder FB 25 kg PLR Bag</td><td class="num">10,357</td></tr>
+        <tr><td>9</td><td>Nada Toilet Soap 72 x 60 gm Blue</td><td class="num">7,419</td></tr>
+        <tr><td>10</td><td>Bahar Det. Powder FB 48 x 100 gm Box</td><td class="num">7,210</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="review-panel">
+      <h3>Top 10 Products · 2026 Current Dataset</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>#</th><th>Product</th><th class="num">Sales (RO)</th></tr></thead><tbody id="er-top-products"></tbody></table></div>
+      <p class="review-note">Current product ranking is calculated from dashboard transactions.</p>
+    </div>
+  </div>
+
+  <div class="review-cols">
+    <div class="review-panel">
+      <h3>Tenders · Historical Baseline</h3>
+      <div class="review-grid review-grid-compact">
+        <div class="review-kpi"><span>2025 Tenders</span><strong>14</strong></div>
+        <div class="review-kpi"><span>2025 Tender Value</span><strong>RO 145,364</strong></div>
+      </div>
+      <p class="review-note">The current invoice dataset does not identify tender transactions separately. 2026 tender count and value are therefore not calculated or estimated.</p>
+    </div>
+    <div class="review-panel">
+      <h3>Export Performance · 2025 vs 2026</h3>
+      <table class="review-table"><thead><tr><th>Measure</th><th class="num">2025 · X COM</th><th class="num">2026 · Current</th></tr></thead><tbody>
+        <tr><td>Export customers</td><td class="num">1</td><td class="num" id="er-export-customers">—</td></tr>
+        <tr><td>Export sales (RO)</td><td class="num">2,794</td><td class="num" id="er-export-sales">—</td></tr>
+      </tbody></table>
+      <p class="review-note">2026 export values are calculated from non-Oman institution records in the current dashboard dataset.</p>
+    </div>
+  </div>
+
+  <div class="review-panel">
+    <h3>2026 Targets vs Achievement · January–November</h3>
+    <div class="review-target-grid">
+      <div class="review-target"><span>Institution total target</span><b>RO 634,573.59</b><strong id="er-target-total-ach">—</strong><small id="er-target-total-pct">Current dataset achievement</small></div>
+      <div class="review-target"><span>Local target</span><b>RO 445,903</b><strong id="er-target-local-ach">—</strong><small id="er-target-local-pct">Current dataset achievement</small></div>
+      <div class="review-target"><span>Export target</span><b>RO 96,362</b><strong id="er-target-export-ach">—</strong><small id="er-target-export-pct">Current dataset achievement</small></div>
+    </div>
+    <div class="tablewrap"><table class="review-table"><thead><tr><th>Month</th><th class="num">Total target</th><th class="num">Total actual</th><th class="num">Local target</th><th class="num">Local actual</th><th class="num">Export target</th><th class="num">Export actual</th></tr></thead><tbody id="er-target-monthly"></tbody></table></div>
+    <p class="review-note">Targets are reproduced from X COM. Actuals are recalculated from the approved dashboard dataset for the same Jan–Nov period. The total target and the separate local/export targets do not reconcile in the source presentation; they are shown as reported, not added together.</p>
+  </div>
+
+  <div class="review-cols">
+    <div class="review-panel">
+      <h3>WIG Register · 2025 Historical Values</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>Initiative</th><th>Start</th><th>Finish</th><th class="num">2025 value (RO)</th></tr></thead><tbody>
+        <tr><td>AYAM Re-launch</td><td>Feb 2025</td><td>May 2025</td><td class="num">1,557</td></tr>
+        <tr><td>Nader (INS)</td><td>Jun 2025</td><td>Ongoing</td><td class="num">0</td></tr>
+        <tr><td>Private Label</td><td>Jan 2026</td><td>Apr 2026</td><td class="num">0</td></tr>
+        <tr><td>V-Care</td><td>May 2026</td><td>Aug 2026</td><td class="num">0</td></tr>
+      </tbody><tfoot><tr class="review-total"><td colspan="3">Total WIG value · 2025</td><td class="num">1,557</td></tr></tfoot></table></div>
+      <p class="review-note">2026 WIG financial values from X COM are not substituted for approved dashboard figures.</p>
+    </div>
+    <div class="review-panel">
+      <h3>New Product & Private Label Activity</h3>
+      <div class="review-activity"><b>Private Label</b><span>Tracked as a strategic initiative in the X COM review.</span></div>
+      <div class="review-activity"><b>New Product Launches</b><span>Tracked separately from existing product sales.</span></div>
+      <div class="review-activity"><b>V-Care</b><span>Included in the WIG and project pipeline register.</span></div>
+      <p class="review-note">X COM reported 2026 initiative sales values, but these are not imported into actual sales because the approved dashboard dataset remains the source for 2026 figures.</p>
+    </div>
+  </div>
+
+  <div class="review-panel">
+    <h3>Ongoing Projects · 2026</h3>
+    <div class="review-project-grid">
+      <div class="review-project"><b>Medical</b><ul><li>Samples received</li><li>Market prices received</li><li>Vendors identified</li><li>Finalizing the details</li></ul><span>Decision target: Yes / No by Dec 2026</span></div>
+      <div class="review-project"><b>DG – Qatar</b><ul><li>Samples received</li><li>Market prices received</li><li>Finalizing the details</li><li>Matching their samples</li></ul><span>Decision target: Yes / No by Dec 2026</span></div>
+      <div class="review-project"><b>Bar Soap</b><ul><li>Samples received from Jordan</li><li>Samples received from Savoon</li><li>Finalizing the details</li><li>Meeting with Savoon</li></ul><span>Decision target: Yes / No by Dec 2026</span></div>
+    </div>
+  </div>
+
+  <div class="review-cols">
+    <div class="review-panel">
+      <h3>Cancelled Orders · Export & Bulk</h3>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>Project / Customer</th><th>Market</th><th class="num">Value (USD)</th><th>Reason</th></tr></thead><tbody>
+        <tr><td>Ali Bin Seed</td><td>Yemen</td><td class="num">$13,000</td><td>Price revision</td></tr>
+        <tr><td>Private Label</td><td>KSA</td><td class="num">$78,000</td><td>—</td></tr>
+        <tr><td>Bulk Detergent Powder</td><td>Yemen</td><td class="num">$52,000</td><td>—</td></tr>
+        <tr><td>Bulk Detergent Powder</td><td>Oman</td><td class="num">$27,000</td><td>—</td></tr>
+      </tbody><tfoot><tr class="review-total"><td colspan="2">Total cancelled value</td><td class="num">$170,000</td><td></td></tr></tfoot></table></div>
+    </div>
+    <div class="review-panel">
+      <h3>Upcoming Export Projects · Q4 2026</h3>
+      <div class="review-pipeline"><div><b>Yemen</b><strong>$180,000</strong><span>$77,000 paid already · 43%</span><div class="review-track"><i style="width:43%"></i></div></div>
+      <div><b>Somalia</b><strong>$19,000</strong><span>$9,500 paid already · 50%</span><div class="review-track"><i style="width:50%"></i></div></div></div>
+    </div>
+  </div>
+
+  <div class="review-panel">
+    <h3>Key Issues Highlighted</h3>
+    <div class="review-issues"><div><b>Raw Material & Packaging</b><span>Shortage of RM & PM</span></div><div><b>Pricing</b><span>Price-related challenges</span></div><div><b>Logistics</b><span>International and local logistics issues</span></div></div>
+  </div>
+  <p class="review-note review-footer">Source: X COM Monthly Review – November 2026. Historical 2025 measures, target plans, project status and pipeline items are preserved. 2026 actual performance shown above is recalculated from the approved dashboard data; X COM's conflicting 2026 actual sales figures are intentionally excluded.</p>
 </section><section class="card tablecard" id="transactions" data-page="transactions"><div class="sectionhead"><h2>Transaction Detail</h2><span id="tablecount">—</span></div><div class="tablewrap"><table><thead><tr><th>Invoice / Date</th><th>Customer</th><th>Item</th><th>Product</th><th>Salesperson</th><th class="num">Quantity</th><th class="num">Amount (OMR)</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
 <div class="footnote">Data scope: Total Institution Business · Oman + Export. Use the business scope filter to isolate Oman, Export or Nader Institution. Source AmountOMR is shown as recorded; TaxOMR is a separate source field and is not added to the sales KPI. 1,921 total transaction rows from 6 Jan to 15 Dec 2026: 1,624 Oman + 297 Yemen export. December is month-to-date. Cost and tax fields are only populated for invoice-dated source rows. No targets, forecast, margin trend, or prior-year comparison are calculated because supporting data was not supplied.</div>
 </main></div>
@@ -230,4 +376,47 @@ function initPageNavigation(){
 
 initPageNavigation();
 setup();renderCollection();refreshExtraKpis();
-</script></body></html>
+</script><script id="executive-review-data">
+(function(){
+ const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+ const sales25=[36562,16165,34761,32533,32975,29747,33161,37655,25834,31769,31818];
+ const totalTargets=[55425.54,34851.63,57831.81,58275.45,62227.53,55740.11,66149.87,71241.06,52612.34,61520.99,58697.26];
+ const localTargets=[42480,25369,41852,41885,43371,38222,45360,48851,36077,42186,40250];
+ const exportTargets=[10114,5927,9511,9105,9428,7962,9449,10177,7516,8788,8385];
+ const $er=id=>document.getElementById(id);
+ const sumRows=(rows,key)=>rows.reduce((a,x)=>a+(Number(x[key])||0),0);
+ const fmt=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n||0);
+ const ro=n=>'RO '+fmt(n);
+ const pct=(a,b)=>b?(a/b*100):0;
+ function fill(id,value){const el=$er(id);if(el)el.textContent=value;}
+ function render(){
+  if(typeof DATA==='undefined'||!Array.isArray(DATA))return;
+  const rows=DATA.filter(x=>(Number(x.Year)||2026)===2026 && Number(x.MonthNumber)>=1 && Number(x.MonthNumber)<=11);
+  const local=rows.filter(x=>String(x.Country||'').toLowerCase()==='oman');
+  const exp=rows.filter(x=>String(x.Country||'').toLowerCase()!=='oman');
+  const sales=sumRows(rows,'AmountOMR'),mt=sumRows(rows,'WeightMT');
+  const customers=new Set(rows.map(x=>x.CustomerCode||x.CustomerName).filter(Boolean)).size;
+  const expSales=sumRows(exp,'AmountOMR'),expCustomers=new Set(exp.map(x=>x.CustomerCode||x.CustomerName).filter(Boolean)).size;
+  fill('er-sales26',ro(sales));fill('er-customers26',fmt(customers));fill('er-volume26',fmt(mt)+' MT');
+  fill('er-volume-table',fmt(mt));fill('er-realization26',mt?ro(sales/mt):'—');
+  fill('er-export-sales',ro(expSales));fill('er-export-customers',fmt(expCustomers));
+  fill('er-sales-growth',((sales/342980-1)>=0?'+':'')+fmt((sales/342980-1)*100)+'% vs 2025');
+  fill('er-customer-growth',((customers/46-1)>=0?'+':'')+fmt((customers/46-1)*100)+'% vs 2025');
+  const customerGroups={};rows.forEach(x=>{const n=x.CustomerName||x.CustomerCode||'Unclassified';customerGroups[n]=(customerGroups[n]||0)+(Number(x.AmountOMR)||0)});
+  const topCustomers=Object.entries(customerGroups).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const cBody=$er('er-top-customers');if(cBody)cBody.innerHTML=topCustomers.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+String(x[0]).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td class="num">'+fmt(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No data</td></tr>';
+  const productGroups={};rows.forEach(x=>{const n=x.ProductName||x.ItemCode||'Unclassified';productGroups[n]=(productGroups[n]||0)+(Number(x.AmountOMR)||0)});
+  const topProducts=Object.entries(productGroups).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const pBody=$er('er-top-products');if(pBody)pBody.innerHTML=topProducts.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+String(x[0]).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td class="num">'+fmt(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No data</td></tr>';
+  const monthlyBody=$er('er-monthly-sales');if(monthlyBody)monthlyBody.innerHTML=months.map((m,i)=>{const actual=sumRows(rows.filter(x=>Number(x.MonthNumber)===i+1),'AmountOMR');const change=sales25[i]?(actual/sales25[i]-1)*100:0;return '<tr><td>'+m+'</td><td class="num">'+fmt(sales25[i])+'</td><td class="num">'+fmt(actual)+'</td><td class="num">'+(change>=0?'+':'')+fmt(change)+'%</td></tr>'}).join('');
+  const totalTarget=totalTargets.reduce((a,b)=>a+b,0),localTarget=localTargets.reduce((a,b)=>a+b,0),exportTarget=exportTargets.reduce((a,b)=>a+b,0);
+  const localSales=sumRows(local,'AmountOMR');
+  fill('er-target-total-ach',ro(sales));fill('er-target-total-pct',fmt(pct(sales,totalTarget))+'% of target · Jan–Nov');
+  fill('er-target-local-ach',ro(localSales));fill('er-target-local-pct',fmt(pct(localSales,localTarget))+'% of target · Jan–Nov');
+  fill('er-target-export-ach',ro(expSales));fill('er-target-export-pct',fmt(pct(expSales,exportTarget))+'% of target · Jan–Nov');
+  const tBody=$er('er-target-monthly');if(tBody)tBody.innerHTML=months.map((m,i)=>{const lr=local.filter(x=>Number(x.MonthNumber)===i+1),er=exp.filter(x=>Number(x.MonthNumber)===i+1),tr=rows.filter(x=>Number(x.MonthNumber)===i+1);return '<tr><td>'+m+'</td><td class="num">'+fmt(totalTargets[i])+'</td><td class="num">'+fmt(sumRows(tr,'AmountOMR'))+'</td><td class="num">'+fmt(localTargets[i])+'</td><td class="num">'+fmt(sumRows(lr,'AmountOMR'))+'</td><td class="num">'+fmt(exportTargets[i])+'</td><td class="num">'+fmt(sumRows(er,'AmountOMR'))+'</td></tr>'}).join('');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+})();
+</script>
+</body></html>
