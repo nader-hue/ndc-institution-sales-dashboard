@@ -160,7 +160,7 @@ function renderHistoricalComparisons(){
  if(customer25)customer25.innerHTML=oldCustomers.map(n=>'<li>'+esc(n)+'</li>').join('');
  if(customer26)customer26.innerHTML=newCustomers.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[0])+'</td><td class="num">'+money(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No matching 2026 data</td></tr>';
  const oldProducts=[['Bahar Det. Powder FB 20 kg',55040],['Spark Bleach 20 kg',53794],['Site Det. Powder 20 kg Institution',37530],['Bahar Plus DW Liquid 12 x 900 ml',24254],['Dzire Ultra Toilet Soap 72 x 75 gm Milk',13686],['Dzire Ultra Toilet Soap 72 x 75 gm Lav',11974],['Dzire Ultra Toilet Soap 72 x 75 gm Pearl',11810],['Bahar Det. Powder FB 25 kg PLR Bag',10357],['Nada Toilet Soap 72 x 60 gm Blue',7419],['Bahar Det. Powder FB 48 x 100 gm Box',7210]];
- const newProducts=group(janNov,'ProductName').slice(0,10);
+ const newProducts=group(janNov,'ProductName').filter(x=>x[1]>0).slice(0,10);
  const product25=$('hist-product-2025'),product26=$('hist-product-2026');
  if(product25)product25.innerHTML=oldProducts.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[0])+'</td><td class="num">'+money(x[1])+'</td></tr>').join('');
  if(product26)product26.innerHTML=newProducts.filter(x=>x[1]>0).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[0])+'</td><td class="num">'+money(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No matching 2026 data</td></tr>';
