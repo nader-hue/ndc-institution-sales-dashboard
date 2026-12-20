@@ -74,6 +74,17 @@ html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text
 .management-review .review-wide{grid-column:1/-1}
 @media(max-width:900px){.management-review .review-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.management-review .review-compare-grid~.review-cols{grid-template-columns:1fr}}
 @media(max-width:560px){.management-review .review-compare-grid{grid-template-columns:1fr}.management-review .review-compare-years strong{font-size:18px}}
+
+/* Strict warm-theme text overrides: remove legacy pale-blue typography inside the review */
+#managementreview .review-panel h3,#managementreview .review-panel h3 *{color:#76502d!important}
+#managementreview .review-panel p,#managementreview .review-panel span,#managementreview .review-panel small,#managementreview .review-panel li,#managementreview .review-panel b,#managementreview .review-panel td,#managementreview .review-panel th{color:#51483d!important}
+#managementreview .review-panel .review-note{color:#6b5c4a!important}
+#managementreview .review-table th{background:#eee0cd!important;color:#684b2d!important}
+#managementreview .review-table td{background:#fffdf9;color:#51483d!important}
+#managementreview .review-table tfoot td{background:#f3e8d9!important;color:#684b2d!important}
+#managementreview .review-compare-card small{color:#786958!important}
+#managementreview .review-compare-card strong{color:#71491f!important}
+#managementreview .review-compare-growth{color:#53734d!important}
 </style></head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div><strong>NDC</strong><small>INSTITUTION SALES 360</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview" data-page="overview"><span class="ico">◈</span>Overview</a><a href="#customers" data-page="customers"><span class="ico">♙</span>Customer Intelligence</a><a href="#products" data-page="products"><span class="ico">▣</span>Product Performance</a><a href="#salespeople" data-page="salespeople"><span class="ico">♧</span>Salesperson Analysis</a><a href="#insights" data-page="insights"><span class="ico">✧</span>AI & Business Insights</a><a href="#monthlycontrol" data-page="monthlycontrol"><span class="ico">◷</span>Monthly Control Center</a><a href="#customerhealth" data-page="customerhealth"><span class="ico">♧</span>Customer Health</a><a href="#productmix" data-page="productmix"><span class="ico">▦</span>Product & Sales Analysis</a><a href="#dataquality" data-page="dataquality"><span class="ico">✓</span>Data Quality & Reports</a><a href="#transactions" data-page="transactions"><span class="ico">▤</span>Transactions</a><a href="#managementreview" data-page="managementreview"><span class="ico">◫</span>2025 vs 2026 Performance</a></nav><div class="navlabel">DATA SCOPE</div><div class="sidefoot"><b>Total Institution Business</b><p>Oman + Export · 2026 source data<br>Use filters for Oman, Export or Nader Institution.</p></div></aside><main class="main" id="overview"><header class="top"><div><div class="eyebrow">NATIONAL DETERGENT COMPANY SAOG</div><h1>Institution Sales Intelligence 360</h1><div class="sub">Total Institution Business · Oman & Export · 2026</div></div><div class="actions"><span class="status">● DATA LOADED</span><span class="pill">Jan – Dec 15, 2026</span><button class="pill" onclick="downloadCSV()">↓ Export filtered data</button></div></header>
 <section class="card" data-page="overview" style="margin-bottom:14px"><div class="sectionhead"><h2>Excel Data Update</h2><span id="importstatus">Ready · Current dashboard data loaded</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="pill" style="cursor:pointer">↑ Import Sales Excel <input id="salesUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><label class="pill" style="cursor:pointer">↑ Import Collection Excel <input id="collectionUpload" type="file" accept=".xlsx,.xls,.csv" style="display:none"></label><span class="hint">Imports apply in this browser session. Shared online updates require database connection.</span></div></section>
 <div class="filters"><label>FILTERS</label><select class="filter" id="businessScope"><option value="all">Total Institution Business</option><option value="oman">Oman</option><option value="export">Export</option><option value="nader">Nader Institution</option></select><select class="filter" id="month"><option value="all">All months</option></select><select class="filter" id="customer"><option value="all">All customers</option></select><select class="filter" id="product"><option value="all">All products</option></select><select class="filter" id="salesperson"><option value="all">All salespersons</option></select><button class="pill" onclick="resetFilters()">Reset</button></div>
@@ -101,10 +112,10 @@ html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text
     <div class="review-panel review-wide">
       <h3>Monthly Sales · 2025 vs 2026</h3>
       <p class="review-note">2025 values are from X COM. 2026 values update automatically from the dashboard filters and approved transaction data.</p>
-      <div class="tablewrap"><table class="review-table"><thead><tr><th>Month</th><th class="num">2025 · RO</th><th class="num">2026 · RO</th><th class="num">Change %</th></tr></thead><tbody id="cmp-monthly"></tbody><tfoot><tr class="review-total"><td><b>Jan–Dec</b></td><td class="num"><b>342,980</b></td><td class="num" id="cmp-monthly-total">—</td><td class="num" id="cmp-monthly-growth">—</td></tr></tfoot></table></div>
+      <div class="tablewrap"><table class="review-table"><thead><tr><th>Month</th><th class="num">2025 · RO</th><th class="num">2026 · RO</th><th class="num">Change %</th></tr></thead><tbody id="cmp-monthly"></tbody><tfoot><tr class="review-total"><td><b>Jan–Nov · matched period</b></td><td class="num"><b>342,980</b></td><td class="num" id="cmp-monthly-total">—</td><td class="num" id="cmp-monthly-growth">—</td></tr></tfoot></table></div>
     </div>
     <div class="review-panel">
-      <h3>Top 10 Customers · 2025</h3>
+      <h3>Top 10 Customers · 2025</h3><p class="review-note">X COM provides the historical ranking only; individual customer sales values were not included in the source presentation.</p>
       <table class="review-table"><thead><tr><th>#</th><th>Customer</th></tr></thead><tbody>
       <tr><td>1</td><td>TAWOOS INDUSTRIAL SERVICES CO. SAOC</td></tr><tr><td>2</td><td>TRADING & CATERING ENTP</td></tr><tr><td>3</td><td>MEHUL ENTERPRISES - WADI KABIR</td></tr><tr><td>4</td><td>AL ATHNAIN CO. LLC - GHALA</td></tr><tr><td>5</td><td>SOCAT LLC - AL KHUWAIR</td></tr><tr><td>6</td><td>ROP (GENERAL DEPT OF PRISONS) SAMAYIL</td></tr><tr><td>7</td><td>ALTANMIA ALUTAYZA TRADE LLC</td></tr><tr><td>8</td><td>OMAN INTERNATIONAL GROUP - WATAYAH</td></tr><tr><td>9</td><td>ROYAL GUARD OF OMAN</td></tr><tr><td>10</td><td>ETHAD ENGINEERS OF BUSINESES</td></tr>
       </tbody></table>
@@ -157,16 +168,19 @@ function apply(){const scope=$('businessScope').value,m=$('month').value,c=$('cu
 function sum(a,k){return a.reduce((v,x)=>v+(Number(x[k])||0),0)}function group(a,k){const o={};a.forEach(x=>{const n=x[k]||'Unclassified';o[n]=(o[n]||0)+(Number(x.AmountOMR)||0)});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
 
 function renderComparison(){
- const total=sum(filtered,'AmountOMR'),customers=new Set(filtered.map(x=>x.CustomerCode).filter(Boolean)).size,mt=sum(filtered,'WeightMT'),real=mt?total/mt:0;
+ const currentRows=filtered;
+ const janNov=currentRows.filter(x=>Number(x.MonthNumber)>=1&&Number(x.MonthNumber)<=11);
+ const total=sum(currentRows,'AmountOMR'),customers=new Set(currentRows.map(x=>x.CustomerCode).filter(Boolean)).size,mt=sum(currentRows,'WeightMT'),real=mt?total/mt:0;
+ const matchedTotal=sum(janNov,'AmountOMR');
  const fmtMoney=n=>'RO '+new Intl.NumberFormat('en-OM',{maximumFractionDigits:0}).format(n||0);
  $('cmp-sales26').textContent=fmtMoney(total);$('cmp-customers26').textContent=customers.toLocaleString('en-US');$('cmp-volume26').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(mt)+' MT';$('cmp-realization26').textContent=new Intl.NumberFormat('en-OM',{maximumFractionDigits:0}).format(real);
- const growth=(total/342980-1)*100;$('cmp-growth').textContent=(growth>=0?'+':'')+growth.toFixed(1)+'% vs 2025 (based on current filters)';
- $('cmp-customer-growth').textContent=(customers-46>=0?'+':'')+(customers-46)+' customers vs 2025';
- const old=[36562,16165,34761,32533,32975,29747,33161,37655,25834,31769,31818,0];
- const months=Array.from({length:12},(_,i)=>sum(filtered.filter(x=>Number(x.MonthNumber)===i+1),'AmountOMR'));
- $('cmp-monthly').innerHTML=old.map((v,i)=>{const n=months[i]||0,p=v?(n/v-1)*100:null;return '<tr><td>'+monthNames[i]+'</td><td class="num">'+fmt(v)+'</td><td class="num">'+fmt(n)+'</td><td class="num">'+(p===null?'—':(p>=0?'+':'')+p.toFixed(1)+'%')+'</td></tr>'}).join('');
- $('cmp-monthly-total').textContent=fmt(total);$('cmp-monthly-growth').textContent=(growth>=0?'+':'')+growth.toFixed(1)+'%';
- const topC=group(filtered,'CustomerName').slice(0,10),topP=group(filtered,'ProductName').slice(0,10);
+ const growth=(matchedTotal/342980-1)*100;$('cmp-growth').textContent=(growth>=0?'+':'')+growth.toFixed(1)+'% Jan–Nov like-for-like · 2026 full period shown above';
+ $('cmp-customer-growth').textContent=(customers-46>=0?'+':'')+(customers-46)+' customers vs 2025 baseline';
+ const old=[36562,16165,34761,32533,32975,29747,33161,37655,25834,31769,31818,null];
+ const months=Array.from({length:12},(_,i)=>sum(currentRows.filter(x=>Number(x.MonthNumber)===i+1),'AmountOMR'));
+ $('cmp-monthly').innerHTML=old.map((v,i)=>{const n=months[i]||0,p=v!==null&&v?(n/v-1)*100:null;return '<tr><td>'+monthNames[i]+'</td><td class="num">'+(v===null?'—':fmt(v))+'</td><td class="num">'+fmt(n)+'</td><td class="num">'+(p===null?'—':(p>=0?'+':'')+p.toFixed(1)+'%')+'</td></tr>'}).join('');
+ $('cmp-monthly-total').textContent=fmt(matchedTotal);$('cmp-monthly-growth').textContent=(growth>=0?'+':'')+growth.toFixed(1)+'%';
+ const topC=group(currentRows,'CustomerName').slice(0,10),topP=group(currentRows,'ProductName').slice(0,10);
  $('cmp-customers-table').innerHTML=topC.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[0])+'</td><td class="num">'+fmt(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No data for selected filters</td></tr>';
  $('cmp-products-table').innerHTML=topP.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[0])+'</td><td class="num">'+fmt(x[1])+'</td></tr>').join('')||'<tr><td colspan="3">No data for selected filters</td></tr>';
 }
