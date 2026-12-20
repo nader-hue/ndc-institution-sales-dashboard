@@ -300,19 +300,24 @@ function initPageNavigation(){
  const main=document.querySelector('.main');
  const links=[...document.querySelectorAll('.nav a[data-page]')];
  if(!main||!links.length)return;
- // Clear earlier experimental assignments, then assign each real content block once.
+ // Reset all previous page tags so every content card belongs to one page only.
  main.querySelectorAll('[data-page]').forEach(el=>delete el.dataset.page);
  const set=(el,page)=>{if(el)el.dataset.page=page};
+ // Cards inside mixed grids must never remain visible on every page by default.
+ main.querySelectorAll('.grid[data-mixed-grid] > .card').forEach(el=>set(el,'overview'));
  main.querySelectorAll('.grid.kpis').forEach(el=>set(el,'overview'));
  const importStatus=main.querySelector('#importstatus');set(importStatus?.closest('section'),'overview');
  set(main.querySelector('#collection'),'overview');
+ // Dedicated full-width pages.
  ['monthlycontrol','customerhealth','productmix','dataquality','managementreview','transactions'].forEach(id=>set(main.querySelector('#'+id),id));
+ // Overview cards.
  ['trend','segments'].forEach(id=>set(main.querySelector('#'+id)?.closest('.card'),'overview'));
+ set(main.querySelector('.footnote'),'overview');
+ // Each analytical card is assigned to its own navigation destination.
  set(main.querySelector('#topcustomers')?.closest('.card'),'customers');
  set(main.querySelector('#topproducts')?.closest('.card'),'products');
  set(main.querySelector('#salespeopleCompare')||main.querySelector('#salespeoplechart')?.closest('.card'),'salespeople');
  set(main.querySelector('#insightlist')?.closest('.card'),'insights');
- set(main.querySelector('.footnote'),'overview');
  function showPage(page){
    links.forEach(a=>a.classList.toggle('active',a.dataset.page===page));
    main.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('page-hidden',el.dataset.page!==page));
@@ -328,7 +333,6 @@ function initPageNavigation(){
  const initial=location.hash.slice(1);
  showPage(links.some(a=>a.dataset.page===initial)?initial:'overview');
 }
-
 initPageNavigation();
 setup();renderCollection();refreshExtraKpis();
 </script><script id="executive-review-data">
